@@ -1,0 +1,46 @@
+# G01 Break the Model: every setting the lab uses, in one place.
+
+data:
+  path: ../../data/raw/ai4i2020.csv   # relative to this folder; created by get_data.py
+  target: Machine failure
+  features:
+    - Type
+    - Air temperature [K]
+    - Process temperature [K]
+    - Rotational speed [rpm]
+    - Torque [Nm]
+    - Tool wear [min]
+  type_codes: {L: 0, M: 1, H: 2}      # product quality variant, encoded as an ordered category
+
+split:
+  test_size: 0.2
+  seed: 42
+
+model:
+  n_estimators: 200
+  class_weight: balanced
+  seed: 42
+
+# Four faults applied to the test set only. The model is never retrained.
+breaks:
+  A_torque_drift:
+    column: Torque [Nm]
+    multiply: 1.15                   # sensor reads 15% high
+  B_unit_change:
+    column: Air temperature [K]
+    add: -273.15                     # firmware now reports Celsius instead of Kelvin
+  C_dead_sensor:
+    column: Tool wear [min]
+    set_to: 0                        # counter stuck at zero
+  D_noisy_sensor:
+    column: Rotational speed [rpm]
+    noise_low: 0.75                  # each reading multiplied by a factor in [0.75, 1.25]
+    noise_high: 1.25
+    seed: 0
+
+checks:
+  max_mean_shift: 0.25               # alarm if the batch mean moves more than 0.25 training std
+  std_ratio_low: 0.75                # alarm if batch std falls below 0.75 x training std
+  std_ratio_high: 1.33               # alarm if batch std rises above 1.33 x training std
+
+output_dir: work
