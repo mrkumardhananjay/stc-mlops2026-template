@@ -26,4 +26,4 @@ dvc push
 
 echo "== 5. Baseline in MLflow =="
 cat metrics.json
-echo "Open the MLflow UI with: mlflow ui --backend-store-uri ./mlruns --port 5000"
+echo "Open the MLflow UI with: mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000"
