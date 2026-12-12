@@ -10,9 +10,9 @@ import sys
 
 import great_expectations as gx
 import great_expectations.expectations as gxe
-from great_expectations.data_context.types.base import ProgressBarsConfig
 import pandas as pd
 import yaml
+from great_expectations.data_context.types.base import ProgressBarsConfig
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEFAULT = ROOT / "data" / "raw" / "ai4i2020.csv"

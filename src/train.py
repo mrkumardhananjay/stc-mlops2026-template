@@ -6,18 +6,23 @@ artefact, and the DVC data version (md5 of data/raw/ai4i2020.csv from dvc.lock) 
 Also writes metrics.json and reports/class_balance.csv for DVC.
 """
 import json
+import os
 import pathlib
 
-import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import mlflow
 import pandas as pd
 import yaml
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (ConfusionMatrixDisplay, accuracy_score, confusion_matrix, f1_score,
-                             precision_score, recall_score)
+from sklearn.metrics import (
+    ConfusionMatrixDisplay,
+    accuracy_score,
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+)
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -26,7 +31,6 @@ DATA = ROOT / "data" / "processed"
 REPORTS = ROOT / "reports"
 TARGET = "Machine failure"
 RAW_PATH = "data/raw/ai4i2020.csv"
-EXPERIMENT = "stc_mlops2026_a1_baseline"
 
 
 def data_md5() -> str:
@@ -40,6 +44,15 @@ def data_md5() -> str:
                     return dep["md5"]
     dvc_file = ROOT / (RAW_PATH + ".dvc")
     return yaml.safe_load(dvc_file.read_text())["outs"][0]["md5"]
+
+
+def set_tracking(experiment: str) -> None:
+    """Use the MLflow server in MLFLOW_TRACKING_URI if set, else a local SQLite file."""
+    uri = os.environ.get("MLFLOW_TRACKING_URI", f"sqlite:///{ROOT / 'mlflow.db'}")
+    mlflow.set_tracking_uri(uri)
+    if uri.startswith("sqlite") and mlflow.get_experiment_by_name(experiment) is None:
+        mlflow.create_experiment(experiment, artifact_location=(ROOT / "mlruns").as_uri())
+    mlflow.set_experiment(experiment)
 
 
 def main() -> None:
@@ -83,10 +96,7 @@ def main() -> None:
     fig.savefig(cm_path, dpi=150)
     plt.close(fig)
 
-    mlflow.set_tracking_uri(f"sqlite:///{ROOT / 'mlflow.db'}")
-    if mlflow.get_experiment_by_name(EXPERIMENT) is None:
-        mlflow.create_experiment(EXPERIMENT, artifact_location=(ROOT / "mlruns").as_uri())
-    mlflow.set_experiment(EXPERIMENT)
+    set_tracking(params["mlflow"]["experiment"])
     with mlflow.start_run(run_name=f"baseline_{p['model']}") as run:
         mlflow.log_params({"model": p["model"], "n_estimators": p["n_estimators"],
                            "max_depth": p["max_depth"], "seed": p["seed"],
