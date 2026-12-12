@@ -10,6 +10,7 @@ import sys
 
 import great_expectations as gx
 import great_expectations.expectations as gxe
+from great_expectations.data_context.types.base import ProgressBarsConfig
 import pandas as pd
 import yaml
 
@@ -42,6 +43,7 @@ def main(path: pathlib.Path) -> None:
     df = pd.read_csv(path, encoding="utf-8-sig")
 
     context = gx.get_context(mode="ephemeral")
+    context.variables.progress_bars = ProgressBarsConfig(globally=False)
     batch = (context.data_sources.add_pandas("ai4i")
              .add_dataframe_asset("raw")
              .add_batch_definition_whole_dataframe("whole")

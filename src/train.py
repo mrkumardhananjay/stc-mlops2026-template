@@ -26,6 +26,7 @@ DATA = ROOT / "data" / "processed"
 REPORTS = ROOT / "reports"
 TARGET = "Machine failure"
 RAW_PATH = "data/raw/ai4i2020.csv"
+EXPERIMENT = "stc_mlops2026_a1_baseline"
 
 
 def data_md5() -> str:
@@ -82,8 +83,10 @@ def main() -> None:
     fig.savefig(cm_path, dpi=150)
     plt.close(fig)
 
-    mlflow.set_tracking_uri((ROOT / "mlruns").as_uri())
-    mlflow.set_experiment("stc_mlops2026_a1_baseline")
+    mlflow.set_tracking_uri(f"sqlite:///{ROOT / 'mlflow.db'}")
+    if mlflow.get_experiment_by_name(EXPERIMENT) is None:
+        mlflow.create_experiment(EXPERIMENT, artifact_location=(ROOT / "mlruns").as_uri())
+    mlflow.set_experiment(EXPERIMENT)
     with mlflow.start_run(run_name=f"baseline_{p['model']}") as run:
         mlflow.log_params({"model": p["model"], "n_estimators": p["n_estimators"],
                            "max_depth": p["max_depth"], "seed": p["seed"],
