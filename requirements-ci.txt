@@ -1,0 +1,7 @@
+# Minimal set for the CI job: lint and tests (no MLflow, DVC or Prefect needed)
+pandas>=2.1
+numpy>=1.26
+scikit-learn>=1.4
+pyyaml>=6.0
+pytest>=8.0
+ruff>=0.5

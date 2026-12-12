@@ -15,6 +15,7 @@ stages:
       - data/raw/ai4i2020.csv
       - reports/validation.json
       - src/prepare.py
+      - src/features.py
     params:
       - prepare.test_size
       - prepare.seed
@@ -28,6 +29,7 @@ stages:
       - src/train.py
     params:
       - train
+      - mlflow
     metrics:
       - metrics.json:
           cache: false

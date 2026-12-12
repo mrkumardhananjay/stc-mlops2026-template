@@ -7,3 +7,13 @@ train:
   n_estimators: 200
   max_depth: null
   seed: 42
+
+mlflow:
+  experiment: ai4i-failure
+  model_name: ai4i-clf
+
+tune:
+  n_trials: 30
+  cv_folds: 3
+  min_precision: 0.5
+  seed: 42
