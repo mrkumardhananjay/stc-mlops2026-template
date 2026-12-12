@@ -1,0 +1,20 @@
+# Data contract for data/raw/ai4i2020.csv (AI4I 2020 Predictive Maintenance Dataset).
+# Ranges are physical limits of the milling process, not the min and max seen in one file.
+
+dataset: ai4i2020.csv
+row_count: {min: 1000}
+columns:
+  UDI:                     {type: integer, unique: true, min: 1, nullable: false}
+  Product ID:              {type: string, regex: "^[LMH][0-9]{5}$", nullable: false}
+  Type:                    {type: string, allowed: [L, M, H], nullable: false}
+  Air temperature [K]:     {type: float, min: 295, max: 305, nullable: false}
+  Process temperature [K]: {type: float, min: 305, max: 315, nullable: false}
+  Rotational speed [rpm]:  {type: integer, min: 1000, max: 3000, nullable: false}
+  Torque [Nm]:             {type: float, min: 0, max: 100, nullable: false}
+  Tool wear [min]:         {type: integer, min: 0, max: 300, nullable: false}
+  Machine failure:         {type: integer, allowed: [0, 1], nullable: false}
+  TWF:                     {type: integer, allowed: [0, 1], nullable: false}
+  HDF:                     {type: integer, allowed: [0, 1], nullable: false}
+  PWF:                     {type: integer, allowed: [0, 1], nullable: false}
+  OSF:                     {type: integer, allowed: [0, 1], nullable: false}
+  RNF:                     {type: integer, allowed: [0, 1], nullable: false}
