@@ -1,0 +1,79 @@
+schema: '2.0'
+stages:
+  validate:
+    cmd: python src/validate.py data/raw/ai4i2020.csv
+    deps:
+    - path: data/raw/ai4i2020.csv
+      hash: md5
+      md5: f0adaa9c5e25366c6df1cc2684479871
+      size: 522048
+    - path: data_contract.yaml
+      hash: md5
+      md5: 29e9d0610aaa0ceb14ab98d629709cfd
+      size: 1332
+    - path: src/validate.py
+      hash: md5
+      md5: 58d344398777f524f3bdfdef8b21eea9
+      size: 3570
+    outs:
+    - path: reports/validation.json
+      hash: md5
+      md5: 9ab79974d25aad760d077c5c9d01d174
+      size: 4848
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw/ai4i2020.csv
+      hash: md5
+      md5: f0adaa9c5e25366c6df1cc2684479871
+      size: 522048
+    - path: reports/validation.json
+      hash: md5
+      md5: 9ab79974d25aad760d077c5c9d01d174
+      size: 4848
+    - path: src/prepare.py
+      hash: md5
+      md5: 3775bc139d77880deb483c94b3989709
+      size: 1205
+    params:
+      params.yaml:
+        prepare.seed: 42
+        prepare.test_size: 0.2
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 35700042fb52fab186afe721c9eccb8a.dir
+      size: 295101
+      nfiles: 2
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 35700042fb52fab186afe721c9eccb8a.dir
+      size: 295101
+      nfiles: 2
+    - path: src/train.py
+      hash: md5
+      md5: fd7f27a86d2136e85a81e3b1442007b8
+      size: 4369
+    params:
+      params.yaml:
+        train:
+          model: random_forest
+          n_estimators: 200
+          max_depth:
+          seed: 42
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 0b8cff5878dd201153512dd5e269f976
+      size: 98
+    - path: reports/class_balance.csv
+      hash: md5
+      md5: 1b11e860793c482e26dccb7c3f4370c2
+      size: 85
+    - path: reports/confusion_matrix.png
+      hash: md5
+      md5: 33675cfb904c39b1a0d06b36e044b07f
+      size: 23622

@@ -1,0 +1,194 @@
+{
+  "file": "data/raw/ai4i2020.csv",
+  "rows": 10000,
+  "expectations": 31,
+  "failed": 0,
+  "results": [
+    {
+      "expectation": "expect_table_columns_to_match_set",
+      "column": "(table)",
+      "success": true,
+      "unexpected_count": null
+    },
+    {
+      "expectation": "expect_table_row_count_to_be_between",
+      "column": "(table)",
+      "success": true,
+      "unexpected_count": null
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "UDI",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_be_between",
+      "column": "UDI",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_be_unique",
+      "column": "UDI",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "Product ID",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_match_regex",
+      "column": "Product ID",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "Type",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_be_in_set",
+      "column": "Type",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "Air temperature [K]",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_be_between",
+      "column": "Air temperature [K]",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "Process temperature [K]",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_be_between",
+      "column": "Process temperature [K]",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "Rotational speed [rpm]",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_be_between",
+      "column": "Rotational speed [rpm]",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "Torque [Nm]",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_be_between",
+      "column": "Torque [Nm]",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "Tool wear [min]",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_be_between",
+      "column": "Tool wear [min]",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "Machine failure",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_be_in_set",
+      "column": "Machine failure",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "TWF",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_be_in_set",
+      "column": "TWF",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "HDF",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_be_in_set",
+      "column": "HDF",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "PWF",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_be_in_set",
+      "column": "PWF",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "OSF",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_be_in_set",
+      "column": "OSF",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_not_be_null",
+      "column": "RNF",
+      "success": true,
+      "unexpected_count": 0
+    },
+    {
+      "expectation": "expect_column_values_to_be_in_set",
+      "column": "RNF",
+      "success": true,
+      "unexpected_count": 0
+    }
+  ]
+}

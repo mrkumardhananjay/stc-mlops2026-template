@@ -1,0 +1,3 @@
+set,no failure (0),failure (1),failure rate
+train,7729,271,0.0339
+test,1932,68,0.034

@@ -15,5 +15,5 @@ mlruns/
 mlartifacts/
 mlflow.db
 
-# Outputs
-metrics.json
+# Corrupted copy used only for the validation demo
+data/corrupted/
