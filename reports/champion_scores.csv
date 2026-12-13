@@ -1,0 +1,6 @@
+Type,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],predicted failure,actual failure
+0,300.5,309.8,1345,62.7,153,1,0
+0,303.7,312.4,1513,40.1,135,0,0
+0,302.5,311.4,1559,37.6,209,0,0
+2,295.6,306.3,1509,35.8,60,0,0
+2,300.5,310.0,1358,60.4,102,0,0

@@ -1,0 +1,17 @@
+{
+  "run_id": "83c11bcfb3fa4bb9bf5a378ed0bbdcc1",
+  "model_uri": "models:/m-996d4e50b65b407c86435925cd1624af",
+  "best_trial": 22,
+  "best_params": {
+    "model": "random_forest",
+    "n_estimators": 100,
+    "max_depth": 18,
+    "min_samples_leaf": 7,
+    "class_weight": "balanced_subsample"
+  },
+  "best_cv_recall": 0.8044,
+  "test_recall": 0.7794,
+  "test_precision": 0.4907,
+  "test_f1": 0.6023,
+  "test_accuracy": 0.965
+}
